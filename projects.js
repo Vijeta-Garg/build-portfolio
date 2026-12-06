@@ -153,14 +153,16 @@ window.PORTFOLIO = {
       title: "Autonomous E-Waste Sorting",
       where: "NJ Governor's School of Engineering & Technology, Rutgers", when: "June 2026",
       awards: ["Best Poster Presentation (1/141), MIT URTC 2026"],
-      tags: ["Sensor fusion", "YOLO", "Load sensing", "Signal filtering", "Gaussian discriminant analysis"],
-      summary: "A low-cost e-waste sorter fusing YOLO camera vision with a voltage-sensing circuit and a load sensor. Co-authored a published paper.",
+      tags: ["Sensor fusion", "YOLO", "Gaussian discriminant analysis", "Load sensing", "Signal filtering", "Mechatronics"],
+      summary: "A low-cost autonomous e-waste sorter: a YOLO camera classifies each item, a load sensor validates it, and a voltage sensor checks battery health before a 3D-printed conveyor sorts it. I built the sensor fusion.",
       about: [
-        "As 1 of 60 students statewide in a month-long residential program at Rutgers University, I took intensive STEM classes and helped build an autonomous e-waste sorting system.",
-        "I worked on fusing YOLO camera vision with low-cost sensors, including a voltage-sensing circuit and a load sensor, to identify e-waste objects."
+        "As 1 of 60 students statewide in a month-long residential program at Rutgers University, I took intensive STEM classes and helped build a low-cost autonomous e-waste sorting system, designed with 3D-printed parts so it could work in low-resource areas.",
+        "Items enter one at a time. A webcam running a YOLO-based CNN (trained from scratch on 450 custom images, augmented to 1,350) detects and classifies each item, a load sensor weighs it, and a voltage sensor tests batteries. A conveyor belt driven by encoder-controlled DC motors then carries the item to one of three gates, where linear actuators push it into the battery, PCB-based component, or reuse / manual-review bin.",
+        "<b>My part was the sensor fusion.</b> Each sensor has its own job: the camera classifies, the load sensor validates, and the voltage sensor decides whether an item can be reused. I filtered the load cell's creep with a finite-derivative filter, then used Gaussian discriminant analysis to compare each weight with the measured mean and spread of every battery and PCB component. A weighted-sum model combines the camera and load-sensor confidences (56.5% / 43.5%, since the camera was 1.3× as accurate). Anything under 50% confidence goes to manual review, and batteries still above 1.0 V are routed to reuse instead of recycling.",
+        "The Python YOLO script talks to the C++ program on the Cytron microcontroller over serial, which reads the sensors and drives the motors."
       ],
       highlights: [
-        "Worked on signal-noise filtering, Gaussian discriminant analysis for the load sensors, and validating the voltage-sensing circuit.",
+        "Designed the sensor-fusion framework: load-cell noise filtering, Gaussian discriminant analysis, the composite confidence model and the voltage-based reuse check.",
         "Co-authored a paper published in the Governor's School forum, sponsored by Lockheed Martin.",
         "Won Best Poster Presentation (1 of 141) at MIT's 2026 Undergraduate Research Technology Conference."
       ],
@@ -267,7 +269,7 @@ window.PORTFOLIO = {
         "Loads and plays back a song through wired headphones on the metro.",
         "Tracks your stop and buzzes a minute before the doors might open (and lets the people around you know your seat is about to free up)."
       ],
-      image: "assets/img/shenzhen-metro/02.jpg",
+      image: "assets/img/shenzhen-metro/01.jpg",
       gallery: { folder: "assets/img/shenzhen-metro", count: 3 },
       links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/shenzhenMetro-nametag" }],
       blogPosts: []
