@@ -18,7 +18,6 @@ window.PORTFOLIO = {
   linkedin: "https://www.linkedin.com/in/vijeta-garg-90991b298/",
   email: "vijetagarg001@gmail.com",
   github: "https://github.com/Vijeta-Garg",
-  blog: "https://vijeta-garg.github.io/blog.html#",   // + post name
 
   projects: [
     {
@@ -46,7 +45,7 @@ window.PORTFOLIO = {
         "Won 1st place overall across the high school, undergraduate and graduate divisions of the Sigma Xi Student Research Showcase, plus the Design and Manufacturing category (2026)."
       ],
       image: "assets/img/soft-actuators/01.jpg",
-      gallery: { folder: "assets/img/soft-actuators", count: 16 },
+      gallery: { folder: "assets/img/soft-actuators", count: 17 },   // 01 = Fig. 10 from the preprint (testing rig)
       videos: ["assets/video/soft-actuators.mp4"],
       // side-by-side demo: each actuator next to the hand-massage technique it copies
       demo: {
@@ -61,10 +60,8 @@ window.PORTFOLIO = {
       },
       links: [
         { label: "Demo", url: "https://vijeta-garg.github.io/textile-pneumatic-actuators/" },
-        { label: "Preprint", url: "https://zenodo.org/records/23992032" },
-        { label: "GitHub", url: "https://github.com/Vijeta-Garg/textile-pneumatic-actuators" }
-      ],
-      blogPosts: []
+        { label: "Preprint", url: "https://zenodo.org/records/23992032" }
+      ]
     },
     {
       id: "mit-bwsi",
@@ -85,11 +82,7 @@ window.PORTFOLIO = {
       image: "assets/img/bwsi/07.jpg",
       gallery: { folder: "assets/img/bwsi", count: 13 },
       videos: ["assets/video/bwsi.mp4"],
-      links: [],
-      blogPosts: [
-        { label: "Undershirt to mitigate + monitor late effects of breast cancer", slug: "2025-08-08-undershirt-to-mitigate-monitor-late-effects-of-breast-cancer" },
-        { label: "BWSI: 0.5 of the way to completion", slug: "2025-07-18-bwsi-0-5-of-the-way-to-completion-pictures-to-be-added" }
-      ]
+      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/BCS-etextile" }]
     },
     {
       id: "annotateher",
@@ -111,8 +104,7 @@ window.PORTFOLIO = {
         { label: "Demo video", url: "https://drive.google.com/file/d/1tLAsKudvbdUFpyscxv6q1c_FOolq5FYs/view" },
         { label: "GitHub (hackathon)", url: "https://github.com/Vijeta-Garg/lostinhistory" },
         { label: "GitHub", url: "https://github.com/Vijeta-Garg/AnnotateHer" }
-      ],
-      blogPosts: []
+      ]
     },
     {
       id: "nothole",
@@ -133,11 +125,7 @@ window.PORTFOLIO = {
       ],
       image: "assets/img/nothole/01.jpg",
       gallery: { folder: "assets/img/nothole", count: 3 },
-      links: [],
-      blogPosts: [
-        { label: "NOTHOLE", slug: "2025-03-04-nothole" },
-        { label: "Blueprint @ MIT: my first hackathon!!! (win???)", slug: "2025-03-04-blueprint-mit-my-first-hackathon-win" }
-      ]
+      links: []
     },
     {
       id: "sleepsprout",
@@ -155,6 +143,7 @@ window.PORTFOLIO = {
         "Combined sensors and textile buttons on a glove, with real-time communication to the web app.",
         "Voted Top 5 at Hack Club's Parthenon, the largest global all-girls hackathon."
       ],
+      note: "*used gum wrappers for textile switch*",   // scribbled tab on the project page
       image: "assets/img/sleepsprout/01.jpg", coverFit: "cover",
       gallery: { folder: "assets/img/sleepsprout", count: 4, fit: "contain",
         captions: ["The SleepSprout glove (first frame of the hardware demo)", "Mr. Sprout, your sleep-powered plant", "Mr. Sprout blossoming at a higher sleep level", "Wearable circuit schematic"] },
@@ -162,8 +151,7 @@ window.PORTFOLIO = {
         { label: "Live web app", url: "https://sleep-sprout.netlify.app" },
         { label: "Hardware demo", url: "https://youtube.com/shorts/LbsjMjQvkws" },
         { label: "GitHub", url: "https://github.com/arianna-rah/sleep-sprout" }
-      ],
-      blogPosts: []
+      ]
     },
     {
       id: "e-waste-sorting",
@@ -196,8 +184,7 @@ window.PORTFOLIO = {
           "Results: the fused system beat either sensor alone (e.g. 90% vs 78% / 60% PCB + battery accuracy)"
         ]
       },
-      links: [{ label: "GitHub", url: "https://github.com/zacklet/GSET-Ewaste-Sorter" }],
-      blogPosts: []
+      links: [{ label: "GitHub", url: "https://github.com/zacklet/GSET-Ewaste-Sorter" }]
     },
     {
       id: "soliss",
@@ -215,8 +202,7 @@ window.PORTFOLIO = {
       ],
       image: "assets/img/soliss/02.jpg",
       gallery: { folder: "assets/img/soliss", count: 4 },
-      links: [{ label: "Devpost", url: "https://devpost.com/software/sollis" }],
-      blogPosts: [{ label: "PennApps '25 + Sunscreen Reminder Shirt (Soliss)", slug: "2025-09-26-pennapps-25-sunscreen-reminder-shirt-soliss" }]
+      links: [{ label: "Devpost", url: "https://devpost.com/software/sollis" }]
     },
     {
       id: "orwell",
@@ -243,8 +229,7 @@ window.PORTFOLIO = {
       links: [
         { label: "Demo video", url: "https://www.youtube.com/watch?v=WZnrEQ-w58w&t=27s" },
         { label: "GitHub", url: "https://github.com/winstonbedwar/congapp" }
-      ],
-      blogPosts: [{ label: "Orwell App: 3rd Place Congressional App Challenge", slug: "2025-12-11-orwell-app-3rd-place-congressional-app-challenge-nj06" }]
+      ]
     },
     {
       id: "date-sensei",
@@ -265,8 +250,7 @@ window.PORTFOLIO = {
       links: [
         { label: "Demo video", url: "https://www.youtube.com/watch?v=6Qo7Gj-W9XU" },
         { label: "GitHub", url: "https://github.com/MeghanaM4/date-sensei" }
-      ],
-      blogPosts: []
+      ]
     },
     {
       id: "soup-hands",
@@ -287,8 +271,7 @@ window.PORTFOLIO = {
         "Invited by Hack Club to the free 7-day Fallout hackathon and maker convention in Shenzhen, China."
       ],
       image: "", icon: "🤖",
-      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/soup-hands" }],
-      blogPosts: []
+      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/soup-hands" }]
     },
     {
       id: "shenzhen-metro-nametag",
@@ -308,8 +291,7 @@ window.PORTFOLIO = {
       ],
       image: "assets/img/shenzhen-metro/01.jpg",
       gallery: { folder: "assets/img/shenzhen-metro", count: 3 },
-      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/shenzhenMetro-nametag" }],
-      blogPosts: []
+      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/shenzhenMetro-nametag" }]
     },
     {
       id: "hikerdeck",
@@ -332,8 +314,7 @@ window.PORTFOLIO = {
       links: [
         { label: "Demo video", url: "https://youtu.be/0BxvbPZM9zg" },
         { label: "GitHub", url: "https://github.com/Vijeta-Garg/HikerDeck" }
-      ],
-      blogPosts: []
+      ]
     },
     {
       id: "stresslet",
@@ -353,8 +334,7 @@ window.PORTFOLIO = {
       ],
       image: "assets/img/stresslet/01.jpg",
       gallery: { folder: "assets/img/stresslet", count: 4 },
-      links: [],
-      blogPosts: [{ label: "stresslet", slug: "2024-11-28-stresslet" }]
+      links: []
     },
     {
       id: "heart-health",
@@ -371,8 +351,7 @@ window.PORTFOLIO = {
       ],
       image: "assets/img/heart-health/01.jpg",
       gallery: { folder: "assets/img/heart-health", count: 1 },
-      links: [],
-      blogPosts: [{ label: "Topic presentation award @ TNJSF fair", slug: "2025-03-24-topic-presentation-award-tnjsf-fair" }]
+      links: []
     }
   ]
 };

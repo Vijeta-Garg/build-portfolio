@@ -121,7 +121,8 @@ section { scroll-margin-top: 20px; }
 .tile .btn { position: relative; z-index: 2; }
 /* no repo/demo links: drop the dashed rule and the empty space */
 .tile-links.no-links { padding-top: 0; margin-top: 4px; }
-.tile.tile-nolinks { align-self: start; }   /* don't stretch to the row height */
+/* every tile is the same height (rows sized to the tallest tile) */
+@media (min-width: 401px) { .tile-grid { grid-auto-rows: 1fr; } }
 .tile-links.no-links::before { display: none; }
 .read-more { margin: 8px 0 0 auto; font-family: var(--font-hand); font-size: 1.3rem; font-weight: 700; color: var(--red); transform: rotate(-3deg); transition: transform .25s; }
 .tile:hover .read-more { transform: rotate(-3deg) translateX(4px); }

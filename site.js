@@ -94,9 +94,6 @@
           '<h3>' + esc(s.title) + (s.mine ? ' <span class="mine-note">← ' + esc(s.mine) + '</span>' : '') + '</h3>' +
           '<p>' + esc(s.text) + '</p></li>';
       }).join("") + '</ol></section>';
-    var blog = (p.blogPosts || []).map(function (b) {
-      return '<a href="' + esc(P.blog + b.slug) + '" target="_blank" rel="noopener">' + esc(b.label) + '</a>';
-    }).join("");
     var prev = P.projects[(idx - 1 + P.projects.length) % P.projects.length];
     var next = P.projects[(idx + 1) % P.projects.length];
 
@@ -109,7 +106,7 @@
       chips(p.tags) +
       (linkBtns(p) ? '<div class="link-row">' + linkBtns(p) + '</div>' : '') +
       '<div class="detail-body">' +
-        (blog ? '<aside class="margin-note"><span class="mn-head">read the blog post!</span>' + blog + '</aside>' : '') +
+        (p.note ? '<aside class="margin-note"><span class="mn-head">' + esc(p.note) + '</span></aside>' : '') +
         (p.about || [p.summary]).map(function (t) { return '<p class="lead">' + t + '</p>'; }).join("") +
         ((p.highlights || []).length ? '<ul class="highlights">' + p.highlights.map(function (h) { return '<li>' + h + '</li>'; }).join("") + '</ul>' : '') +
       '</div>' +
