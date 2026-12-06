@@ -34,7 +34,7 @@
   var chips = function (tags) { return '<div class="chips">' + (tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>'; };
   var pic = function (p) {
     return p.image
-      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">'
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy"' + (p.gallery && p.gallery.fit === "contain" ? ' class="contain"' : '') + '>'
       : '<div class="ph"><span>' + esc(p.icon || "✎") + '</span><em>photo coming soon</em></div>';
   };
   var linkBtns = function (p) {

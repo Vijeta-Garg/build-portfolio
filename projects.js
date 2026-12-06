@@ -30,13 +30,17 @@ window.PORTFOLIO = {
         "1st Place, Design & Manufacturing, Sigma Xi (1/300)",
         "Honorable Mention, North Terra Jersey Fair, March 2026"
       ],
-      tags: ["Soft robotics", "Electropneumatics", "Force & pressure sensing", "Computer vision"],
-      summary: "Soft actuators that imitate the massage motions used to manage late effects of breast cancer treatment, plus an original low-cost test rig. Poster at E-Textiles 2026; paper under IEEE review.",
+      tags: ["Soft robotics", "Textile pneumatic actuators", "Electropneumatics", "Force sensing", "Computer vision (CoTracker)"],
+      summary: "Textile pneumatic actuators that mimic four massage motions (effleurage, friction, petrissage, tapotement) for a post-surgical wearable for breast cancer survivors, validated on a custom low-cost test rig. Solo research; preprint on Zenodo.",
       about: [
-        "I designed soft actuators that imitate the massage motions needed to help mitigate the late effects of breast cancer treatment, varying their geometry and material and controlling them with an attached electropneumatic circuit.",
-        "I also designed an original, accessible testing rig to validate these actuators using force sensors, a pressure sensor and camera-vision object tracking."
+        "Many breast cancer survivors live with “late effects” such as pain and swelling long after treatment. Massage therapy can ease several of them at once, so a wearable that massages automatically could be an accessible option. Existing massage actuators don't fit this job: they are rigid, only squeeze around a limb, use hard-to-get materials like shape-memory alloys, or cover only one light stroke. <b>All of this research — design, fabrication, testing and analysis — is my own</b>, mentored by Chrissy Glover (MIT Lincoln Lab).",
+        "<b>Safe force targets.</b> Massage metrics are mostly anecdotal, so I derived target forces from mechanotherapy literature by scaling pressure pain thresholds for the chest area, for women (28% lower) and for breast-cancer-altered tissue (49% lower). That gave targets of roughly 1.9 N (effleurage) to 4.7 N (petrissage, tapotement).",
+        "<b>The actuators.</b> Over 30 iterations, I built textile actuators around TPU pneumatic bladders sandwiched between knit and woven fabrics; the difference in stretch between the layers steers the motion. Sideways Z-folded “touchpoints” held by woven constraints push against each other as they inflate, and a retractive knit pulls each actuator back when deflated. The effleurage actuator strokes linearly, the friction actuator's funnel-shaped folds inflate in sequence for a circular rub, the tapotement actuator uses non-woven and sock-knit layers to tap straight down, and the petrissage actuator kneads with two staggered subunits.",
+        "<b>The test rig.</b> Lab-grade 6-axis sensors were out of reach, so I built an accessible rig: a mannequin with a sewn denim “garment” belt of consistent tension and positioning pockets, a calibrated force-sensor array (56 cm²), an electropneumatic circuit (two 6 V pumps, solenoid valves, a Honeywell pressure sensor, flyback diodes) and CoTracker camera tracking to measure motion.",
+        "<b>Results.</b> All four actuators performed the required motion. Tapotement was the most reliable at 4.13 N ± 0.29 N, within the safe target range; effleurage moved 14.7 cm laterally and petrissage 9.3 cm. Operating pressures of about 3–4.7 psi (20–30 kPa) are low enough for a wearable. From this I propose a “Touchpoint Constraint Framework” for designing soft actuators. Next: hundreds of test cycles, shear-force sensing, safety cut-offs, review of the force targets by oncology physiotherapists, and integration into a vest."
       ],
       highlights: [
+        "Preprint: <a href=\"https://zenodo.org/records/23992032\" target=\"_blank\" rel=\"noopener\"><i>Textile Pneumatic Actuators for Wearable Mechanotherapy in Breast Cancer Survivorship</i></a> (Zenodo, 2026, DOI 10.5281/zenodo.23992032), sole author.",
         "Accepted as a poster presenter at <b>E-Textiles 2026</b>: International Conference on the Challenges, Opportunities, Innovations and Applications in Electronic Textiles (Czech Republic, November 2026), alongside professionals and graduate students in the field.",
         "Conference paper under review for the <b>IEEE proceedings</b>, as sole first author.",
         "Won 1st place overall across the high school, undergraduate and graduate divisions of the Sigma Xi Student Research Showcase, plus the Design and Manufacturing category (2026)."
@@ -56,7 +60,8 @@ window.PORTFOLIO = {
         ]
       },
       links: [
-        { label: "Demo", url: "project.html?id=soft-actuators#demo" },
+        { label: "Demo", url: "https://vijeta-garg.github.io/textile-pneumatic-actuators/" },
+        { label: "Preprint", url: "https://zenodo.org/records/23992032" },
         { label: "GitHub", url: "https://github.com/Vijeta-Garg/textile-pneumatic-actuators" }
       ],
       blogPosts: []
@@ -135,17 +140,25 @@ window.PORTFOLIO = {
       title: "SleepSprout",
       where: "Hack Club Parthenon", when: "November 2025",
       awards: ["Voted Top 5 (5/60), Hack Club Parthenon"],
-      tags: ["E-textiles", "Accelerometer", "Bluetooth", "Wearables"],
-      summary: "A textile sleep monitor that encourages teenagers to sleep by connecting to a virtual “pet plant” that reflects their sleep health.",
+      tags: ["E-textiles", "Circuit Playground", "Sleep scoring", "React web app"],
+      summary: "A textile sleep-monitoring wearable paired with a web app pet plant, Mr. Sprout, that blossoms when you sleep well and withers when you don't.",
       about: [
-        "SleepSprout is a textile-based sleep monitor that encourages teenagers to sleep by connecting to a virtual “pet plant” that reflects their sleep health."
+        "70–80% of high schoolers are chronically sleep deprived. SleepSprout guilts, cajoles and shames you into sleeping by tying your sleep health to a plant companion, Mr. Sprout, that blossoms if you get enough sleep and withers away if you don't. (Plant > math test next morning.)",
+        "A sewn e-textile wearable built on an Adafruit Circuit Playground, with conductive thread (and gum wrappers!), tracks temperature, movement and sound (snoring) through the night.",
+        "The sleep score is a weighted sum of duration (hours slept out of 10) and quality: each 30-minute period is classified as REM or non-REM from movement, temperature changes and snores, then compared to an ideal sleep pattern, with quality weighted slightly more. Built with Emma and Arianna."
       ],
       highlights: [
-        "Combined a speaker, an accelerometer and textile buttons on a glove, with real-time Bluetooth communication to the software side.",
+        "Combined sensors and textile buttons in a wearable, with real-time communication to the web app.",
         "Voted Top 5 at Hack Club's Parthenon, the largest global all-girls hackathon."
       ],
-      image: "", icon: "🌱",
-      links: [],
+      image: "assets/img/sleepsprout/01.jpg",
+      gallery: { folder: "assets/img/sleepsprout", count: 3, fit: "contain",
+        captions: ["Mr. Sprout, your sleep-powered plant", "Mr. Sprout blossoming at a higher sleep level", "Wearable circuit schematic"] },
+      links: [
+        { label: "Live web app", url: "https://sleep-sprout.netlify.app" },
+        { label: "Hardware demo", url: "https://youtube.com/shorts/LbsjMjQvkws" },
+        { label: "GitHub", url: "https://github.com/arianna-rah/sleep-sprout" }
+      ],
       blogPosts: []
     },
     {
@@ -179,7 +192,7 @@ window.PORTFOLIO = {
           "Results: the fused system beat either sensor alone (e.g. 90% vs 78% / 60% PCB + battery accuracy)"
         ]
       },
-      links: [],
+      links: [{ label: "GitHub", url: "https://github.com/zacklet/GSET-Ewaste-Sorter" }],
       blogPosts: []
     },
     {
