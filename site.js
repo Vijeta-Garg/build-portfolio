@@ -40,7 +40,8 @@
   var linkBtns = function (p) {
     return (p.links || []).map(function (l) {
       var icon = /github/i.test(l.label) ? ICON.github : /demo|video/i.test(l.label) ? "▶" : "↗";
-      return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + icon + ' ' + esc(l.label) + '</a>';
+      var external = /^https?:/i.test(l.url) ? ' target="_blank" rel="noopener"' : '';
+      return '<a class="btn" href="' + esc(l.url) + '"' + external + '>' + icon + ' ' + esc(l.label) + '</a>';
     }).join("");
   };
 
@@ -99,6 +100,14 @@
         (p.about || [p.summary]).map(function (t) { return '<p class="lead">' + t + '</p>'; }).join("") +
         ((p.highlights || []).length ? '<ul class="highlights">' + p.highlights.map(function (h) { return '<li>' + h + '</li>'; }).join("") + '</ul>' : '') +
       '</div>' +
+      (p.demo ? '<section class="media-section" id="demo"><h2 class="section-title">' + esc(p.demo.title || "Demo") + '</h2>' +
+        (p.demo.intro ? '<p class="lead">' + esc(p.demo.intro) + '</p>' : '') +
+        '<div class="demo-grid">' + p.demo.pairs.map(function (d) {
+          return '<figure class="demo-pair"><figcaption>' + esc(d.label) + '</figcaption><div class="demo-vids">' +
+            '<div><video src="' + esc(d.actuator) + '" autoplay muted loop playsinline controls></video><span>actuator</span></div>' +
+            '<div><video src="' + esc(d.hands) + '" autoplay muted loop playsinline controls></video><span>massage hands</span></div>' +
+            '</div></figure>';
+        }).join("") + '</div></section>' : '') +
       (photos.length ? '<section class="media-section"><h2 class="section-title">Photos <span class="count">(' + photos.length + ')</span></h2><div class="polaroid-grid">' +
         photos.map(function (src, i) { return '<button class="polaroid" data-i="' + i + '"><img src="' + esc(src) + '" alt="' + esc(p.title) + ' photo ' + (i + 1) + '" loading="lazy"></button>'; }).join("") +
         '</div></section>'
@@ -106,6 +115,12 @@
       ((p.videos || []).length ? '<section class="media-section"><h2 class="section-title">Videos</h2><div class="video-grid">' +
         p.videos.map(function (v) { return '<video controls preload="metadata" src="' + esc(v) + '"></video>'; }).join("") + '</div></section>' : '') +
       '<nav class="pager"><a href="' + pageUrl(prev) + '">← ' + esc(prev.title) + '</a><a href="' + pageUrl(next) + '">' + esc(next.title) + ' →</a></nav>';
+
+    /* the page is drawn by JS, so jump to #demo etc. ourselves */
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+    }
 
     /* lightbox */
     if (photos.length) {

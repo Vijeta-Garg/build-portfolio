@@ -44,7 +44,21 @@ window.PORTFOLIO = {
       image: "assets/img/soft-actuators/01.jpg",
       gallery: { folder: "assets/img/soft-actuators", count: 16 },
       videos: ["assets/video/soft-actuators.mp4"],
-      links: [],
+      // side-by-side demo: each actuator next to the hand-massage technique it copies
+      demo: {
+        title: "Demo: actuators vs. massage hands",
+        intro: "Four soft massage actuators, each shown next to the hand-massage technique it copies.",
+        pairs: [
+          { label: "1. Effleurage", actuator: "assets/video/actuators/effleurage_actuator.mp4", hands: "assets/video/actuators/effleurage_hands.mp4" },
+          { label: "2. Friction",   actuator: "assets/video/actuators/friction_actuator.mp4",   hands: "assets/video/actuators/friction_hands.mp4" },
+          { label: "3. Petrissage", actuator: "assets/video/actuators/petrissage_actuator.mp4", hands: "assets/video/actuators/petrissage_hands.mp4" },
+          { label: "4. Tapotement", actuator: "assets/video/actuators/tapotement_actuator.mp4", hands: "assets/video/actuators/tapotement_hands.mp4" }
+        ]
+      },
+      links: [
+        { label: "Demo", url: "project.html?id=soft-actuators#demo" },
+        { label: "GitHub", url: "https://github.com/Vijeta-Garg/textile-pneumatic-actuators" }
+      ],
       blogPosts: []
     },
     {
@@ -88,7 +102,7 @@ window.PORTFOLIO = {
         "Currently redeveloping the app with a hybrid GraphRAG structure, with plans to pilot it in December."
       ],
       image: "", icon: "📚",
-      links: [],
+      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/AnnotateHer" }],
       blogPosts: []
     },
     {
@@ -224,7 +238,9 @@ window.PORTFOLIO = {
       tags: ["Robotics", "PCB design", "Hardware"],
       summary: "Dual robotic hands that record and replay hand holds, built for the prompt “What would you build if the world was ending?”",
       about: [
-        "Soup-Hands is a pair of robotic hands that record and replay hand holds, built in response to the prompt “What would you build if the world was ending?”"
+        "Soup-Hands is a pair of artificial hands that simulate long-distance hand holding, built in response to the prompt “What would you build if the world was ending?” (the world ends in 7 days!)",
+        "On the sending end, a 3D-printed hand has 4 load sensors that measure the pressure of your hand on different areas. On the receiving end, a glove for another person has 4 motors pulling strings in the same places. Both sides connect to a laptop with WebSerial and talk through a central WebSocket server.",
+        "Hardware: 4 load cells with 4 HX711 ADCs, 4 servos, and 2 Seeed Studio XIAO ESP32-C3 boards."
       ],
       highlights: [
         "Learned PCB design and printing.",
@@ -232,20 +248,52 @@ window.PORTFOLIO = {
         "Invited by Hack Club to the free 7-day Fallout hackathon and maker convention in Shenzhen, China."
       ],
       image: "", icon: "🤖",
-      links: [],
+      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/soup-hands" }],
       blogPosts: []
     },
     {
       id: "shenzhen-metro-nametag",
       title: "Shenzhen Metro nametag PCB",
-      where: "Shenzhen, China", when: "",
-      status: "write-up coming soon!",
-      tags: ["PCB design", "Hardware"],
-      summary: "A custom nametag PCB inspired by the Shenzhen Metro.",
-      about: ["A custom nametag PCB inspired by the Shenzhen Metro. More details and photos coming soon!"],
-      highlights: [],
-      image: "", icon: "🚇",
-      links: [],
+      where: "Hack Club Fallout", when: "July 2026",
+      tags: ["PCB design", "KiCad", "Hardware"],
+      summary: "A nametag PCB inspired by the beauty of the Shenzhen Metro, with a metro map, stop lights, music playback and a stop-reminder buzzer.",
+      about: [
+        "A Fallout PCB inspired by the beauty of the Shenzhen Metro! Do you often take the metro and like to listen to music and sleep in transit? This is a great name tag for you.",
+        "I designed the schematic and PCB in KiCad. Firmware is still to be added."
+      ],
+      highlights: [
+        "A map of the Shenzhen Metro on the back.",
+        "Lights that light up at different metro stops.",
+        "Loads and plays back a song through wired headphones on the metro.",
+        "Tracks your stop and buzzes a minute before the doors might open (and lets the people around you know your seat is about to free up)."
+      ],
+      image: "assets/img/shenzhen-metro/02.jpg",
+      gallery: { folder: "assets/img/shenzhen-metro", count: 3 },
+      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/shenzhenMetro-nametag" }],
+      blogPosts: []
+    },
+    {
+      id: "hikerdeck",
+      title: "HikerDeck",
+      where: "Personal build", when: "",
+      tags: ["Cyberdeck", "Raspberry Pi Pico W", "E-paper", "Cherry MX", "CAD"],
+      summary: "A dual-display offline cyberdeck for hiking, housed in a sunglass case: an e-reader for a hiking survival guide plus live pressure and altitude in Chinese lettering.",
+      about: [
+        "The project is a dual-display cyberdeck optimized for hiking. It is an offline “mini computer” which can scroll through files such as a hiking survival guide. At the same time, on another display it can display the current pressure and altitude a hiker is at in Chinese lettering. The cyberdeck itself is controlled by 3 Cherry MX switches and is housed inside a sunglass case!",
+        "I made it as a birthday gift for my sister, who loves hiking, reading and learning Chinese. The firmware builds on existing sensor and display libraries, adds a custom Chinese bitmap font, shares one SPI bus between both displays, and paginates the survival guide so text doesn't break awkwardly or run off the page.",
+        "Inside the case: the two displays live on the lid, the 3 Cherry MX switches sit below them, and the perfboard with the Raspberry Pi Pico W, battery and BMP280 environment sensor is on the bottom. The casing is CADed and ready to 3D print (currently cardboard)."
+      ],
+      highlights: [
+        "Large screen displays hiking survival text uploaded by computer.",
+        "Small screen displays environmental data in Chinese lettering.",
+        "3 Cherry MX keys page back/forward and turn the small display on and off."
+      ],
+      image: "assets/img/hikerdeck/01.jpg",
+      gallery: { folder: "assets/img/hikerdeck", count: 6 },
+      links: [
+        { label: "Demo video", url: "https://youtu.be/0BxvbPZM9zg" },
+        { label: "GitHub", url: "https://github.com/Vijeta-Garg/HikerDeck" }
+      ],
       blogPosts: []
     },
     {

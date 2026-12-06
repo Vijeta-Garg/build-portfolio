@@ -234,6 +234,19 @@ section { scroll-margin-top: 20px; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
 .video-grid video { width: 100%; max-height: 520px; border: 2px solid var(--text); border-radius: var(--wobble); background: #000; box-shadow: var(--shadow); }
 
+/* actuator-vs-hands demo */
+.demo-grid { display: grid; gap: 34px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.demo-pair {
+  margin: 0; padding: 14px 16px 16px; background: var(--card); border: 2px solid var(--text);
+  border-radius: var(--wobble); box-shadow: var(--shadow); transform: rotate(-.6deg);
+}
+.demo-pair:nth-child(even) { transform: rotate(.7deg); border-radius: var(--wobble-2); }
+.demo-pair figcaption { font-family: var(--font-hand); font-size: 1.6rem; font-weight: 700; color: var(--red); margin-bottom: 8px; transform: rotate(-2deg); }
+.demo-vids { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.demo-vids video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #000; border: 1.5px solid var(--text); border-radius: 6px 3px 7px 4px; }
+.demo-vids span { display: block; text-align: center; font-family: var(--font-hand); font-size: 1.15rem; color: var(--blue); margin-top: 2px; }
+section[id] { scroll-margin-top: 20px; }
+
 .lightbox { position: fixed; inset: 0; background: rgba(10, 10, 12, .93); display: none; align-items: center; justify-content: center; z-index: 100; padding: 50px 60px; }
 .lightbox.open { display: flex; }
 .lightbox figure { margin: 0; text-align: center; }
