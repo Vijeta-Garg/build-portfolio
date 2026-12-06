@@ -1,122 +1,291 @@
 /* =====================================================================
-   ✏️ EVERYTHING ON THE PAGE COMES FROM THIS FILE.
+   ✏️ EVERYTHING ON THE SITE COMES FROM THIS FILE.
 
-   Each { ... } block is one tile. The ORDER here = the order on the page.
-   image  → a photo in assets/img/ (leave "" to show a sketched placeholder)
-   icon   → the doodle shown when there is no photo
-   github → the GitHub repo link, e.g. "https://github.com/Vijeta-Garg/orwell"
-   demo   → a live demo / video / Devpost link
-   (leave github / demo as "" and the tile just says "links coming soon")
+   Each { ... } block is one project. The ORDER here = the order of tiles.
+   id       → used in the project page link (project.html?id=<id>), no spaces
+   summary  → short text on the tile
+   about    → longer paragraphs on the project's own page
+   highlights → bullet points on the project's own page
+   image    → the tile photo; gallery → photos on the project page
+   (photos live in assets/img/<folder>/; leave image "" for a sketched placeholder)
+   links    → buttons, e.g. { label: "GitHub", url: "https://github.com/..." }
+              a label containing "GitHub" gets the GitHub icon
    Keep the quotes, commas and brackets!
    ===================================================================== */
 window.PORTFOLIO = {
   title: "Vijeta's Build Portfolio",
-  intro: "Things I've built at hackathons and challenges, plus the research that grew out of them: soft robotics, e-textiles, wearables and civic tech.",
-  mainSite: "https://vijeta-garg.github.io",
-  github: "https://github.com/Vijeta-Garg",
+  intro: "Things I've built at hackathons and challenges, and the research that grew out of them: soft robotics, e-textiles, wearables and civic tech. Click a tile to read more.",
   linkedin: "https://www.linkedin.com/in/vijeta-garg-90991b298/",
+  email: "vijetagarg001@gmail.com",
+  github: "https://github.com/Vijeta-Garg",
+  blog: "https://vijeta-garg.github.io/blog.html#",   // + post name
 
-  builds: [
+  projects: [
     {
-      title: "AnnotateHER",
-      where: "MIT Blueprint Hackathon", when: "March 2026",
-      award: "3rd Place, Advanced Division",
-      tags: ["Knowledge graphs", "Hybrid GraphRAG"],
-      summary: "Annotates textbooks with visual graphs of women in STEM whose contributions connect to the work being discussed, to help combat the “Matilda effect.” Built on a curated database of 500 women in STEM.",
-      image: "", icon: "📚",
-      github: "", demo: ""
+      id: "soft-actuators",
+      title: "Soft Actuators for Breast Cancer Survivors",
+      where: "Independent research", when: "2025 – present",
+      awards: [
+        "1st Place Overall, Sigma Xi Student Research Showcase (1/300)",
+        "1st Place, Design & Manufacturing, Sigma Xi (1/300)",
+        "Honorable Mention, North Terra Jersey Fair, March 2026"
+      ],
+      tags: ["Soft robotics", "Electropneumatics", "Force & pressure sensing", "Computer vision"],
+      summary: "Soft actuators that imitate the massage motions used to manage late effects of breast cancer treatment, plus an original low-cost test rig. Poster at E-Textiles 2026; paper under IEEE review.",
+      about: [
+        "I designed soft actuators that imitate the massage motions needed to help mitigate the late effects of breast cancer treatment, varying their geometry and material and controlling them with an attached electropneumatic circuit.",
+        "I also designed an original, accessible testing rig to validate these actuators using force sensors, a pressure sensor and camera-vision object tracking."
+      ],
+      highlights: [
+        "Accepted as a poster presenter at <b>E-Textiles 2026</b>: International Conference on the Challenges, Opportunities, Innovations and Applications in Electronic Textiles (Czech Republic, November 2026), alongside professionals and graduate students in the field.",
+        "Conference paper under review for the <b>IEEE proceedings</b>, as sole first author.",
+        "Won 1st place overall across the high school, undergraduate and graduate divisions of the Sigma Xi Student Research Showcase, plus the Design and Manufacturing category (2026)."
+      ],
+      image: "assets/img/soft-actuators/01.jpg",
+      gallery: { folder: "assets/img/soft-actuators", count: 16 },
+      videos: ["assets/video/soft-actuators.mp4"],
+      links: [],
+      blogPosts: []
     },
     {
+      id: "mit-bwsi",
+      title: "MIT BWSI: E-Textiles & Wearables",
+      where: "Beaver Works Summer Institute, MIT", when: "June 2025",
+      awards: ["Bob Berman Award for Disruptive Innovation (one student per course)"],
+      tags: ["E-textiles", "Wearables", "Prototyping"],
+      summary: "Built Seamless, the first prototype of a soft-actuator undershirt for breast cancer survivors, where my independent soft actuator research began.",
+      about: [
+        "In the E-Textiles and Wearable Technology course at MIT's Beaver Works Summer Institute, I built the first prototype of a soft-actuator vest to help breast cancer survivors manage late effects. This is where my independent soft actuator research began.",
+        "My final project, Seamless, is an undershirt that can imitate massage therapy for breast cancer survivors to mitigate pain and swelling. Textile buttons activate different vibration-motor sequences on the undershirt, and the shirt also connects wirelessly to a laptop to help track occurrences of pain and swelling over time."
+      ],
+      highlights: [
+        "Built the first prototype of a soft-actuator vest for breast cancer survivors.",
+        "Received the Bob Berman Award for Disruptive Innovation, given to one student with outstanding contributions in each course.",
+        "Learned textile structure, circuits and wiring, and made my own textile sensors and switches."
+      ],
+      image: "assets/img/bwsi/07.jpg",
+      gallery: { folder: "assets/img/bwsi", count: 13 },
+      videos: ["assets/video/bwsi.mp4"],
+      links: [],
+      blogPosts: [
+        { label: "Undershirt to mitigate + monitor late effects of breast cancer", slug: "2025-08-08-undershirt-to-mitigate-monitor-late-effects-of-breast-cancer" },
+        { label: "BWSI: 0.5 of the way to completion", slug: "2025-07-18-bwsi-0-5-of-the-way-to-completion-pictures-to-be-added" }
+      ]
+    },
+    {
+      id: "annotateher",
+      title: "AnnotateHER",
+      where: "MIT Blueprint Hackathon", when: "March 2026",
+      awards: ["3rd Place, Advanced Division, MIT Blueprint 2026"],
+      tags: ["Knowledge graphs", "Hybrid GraphRAG", "Database curation"],
+      summary: "Annotates textbooks with visual graphs of women in STEM whose contributions connect to the work being discussed, to help combat the “Matilda effect.”",
+      about: [
+        "AnnotateHER is an app that annotates textbooks with visual graphs of women in STEM whose contributions are connected to the work being discussed, to help combat the well-known “Matilda effect.”"
+      ],
+      highlights: [
+        "Worked on knowledge graphs, hybrid GraphRAG and curating a database of 500 women in STEM fields.",
+        "The early prototype won 3rd Place in the Advanced Division at MIT Blueprint Hackathon (March 2026).",
+        "Currently redeveloping the app with a hybrid GraphRAG structure, with plans to pilot it in December."
+      ],
+      image: "", icon: "📚",
+      links: [],
+      blogPosts: []
+    },
+    {
+      id: "nothole",
+      title: "Nothole",
+      where: "MIT Blueprint Hackathon", when: "March 2025",
+      awards: ["1st Place, Beginner Track, MIT Blueprint 2025"],
+      tags: ["Pothole detection", "ESP8266", "Civic tech"],
+      summary: "A car-mounted sensor system that detects potholes, their severity and location, and reports them to a central server so officials can prioritize repaving.",
+      about: [
+        "Nothole is a sensor system on a car that can sense potholes, their severity and their location, and send this back to a central server application. The server consolidates the data for government officials and construction workers so roads can be repaved more efficiently.",
+        "Pothole detection has been done before; what was new was consolidating it on a server. We had two parts: an ultrasonic sensor and a server system via an ESP8266. My partners focused on the ultrasonic sensors and the demonstration, and I spent my hours getting the ESP onto an IP address and sending pothole data live to the server.",
+        "Our team had to pivot many times, from changing sensors to server architecture, and the Wi-Fi kept dropping. Three hours before submission the project was nearly done for, but I got the server back up and we had a great demo for the judges."
+      ],
+      highlights: [
+        "Won 1st Place in the Beginner Track at MIT Blueprint 2025, my first hackathon.",
+        "Built in 7 hours; restructured unfamiliar Arduino code when a needed library didn't exist.",
+        "Inspired me to learn ML, code every day, and go to more hackathons."
+      ],
+      image: "assets/img/nothole/01.jpg",
+      gallery: { folder: "assets/img/nothole", count: 2 },
+      links: [],
+      blogPosts: [
+        { label: "NOTHOLE", slug: "2025-03-04-nothole" },
+        { label: "Blueprint @ MIT: my first hackathon!!! (win???)", slug: "2025-03-04-blueprint-mit-my-first-hackathon-win" }
+      ]
+    },
+    {
+      id: "sleepsprout",
+      title: "SleepSprout",
+      where: "Hack Club Parthenon", when: "November 2025",
+      awards: ["Voted Top 5 (5/60), Hack Club Parthenon"],
+      tags: ["E-textiles", "Accelerometer", "Bluetooth", "Wearables"],
+      summary: "A textile sleep monitor that encourages teenagers to sleep by connecting to a virtual “pet plant” that reflects their sleep health.",
+      about: [
+        "SleepSprout is a textile-based sleep monitor that encourages teenagers to sleep by connecting to a virtual “pet plant” that reflects their sleep health."
+      ],
+      highlights: [
+        "Combined a speaker, an accelerometer and textile buttons on a glove, with real-time Bluetooth communication to the software side.",
+        "Voted Top 5 at Hack Club's Parthenon, the largest global all-girls hackathon."
+      ],
+      image: "", icon: "🌱",
+      links: [],
+      blogPosts: []
+    },
+    {
+      id: "e-waste-sorting",
+      title: "Autonomous E-Waste Sorting",
+      where: "NJ Governor's School of Engineering & Technology, Rutgers", when: "June 2026",
+      awards: ["Best Poster Presentation (1/141), MIT URTC 2026"],
+      tags: ["Sensor fusion", "YOLO", "Load sensing", "Signal filtering", "Gaussian discriminant analysis"],
+      summary: "A low-cost e-waste sorter fusing YOLO camera vision with a voltage-sensing circuit and a load sensor. Co-authored a published paper.",
+      about: [
+        "As 1 of 60 students statewide in a month-long residential program at Rutgers University, I took intensive STEM classes and helped build an autonomous e-waste sorting system.",
+        "I worked on fusing YOLO camera vision with low-cost sensors, including a voltage-sensing circuit and a load sensor, to identify e-waste objects."
+      ],
+      highlights: [
+        "Worked on signal-noise filtering, Gaussian discriminant analysis for the load sensors, and validating the voltage-sensing circuit.",
+        "Co-authored a paper published in the Governor's School forum, sponsored by Lockheed Martin.",
+        "Won Best Poster Presentation (1 of 141) at MIT's 2026 Undergraduate Research Technology Conference."
+      ],
+      image: "assets/img/e-waste/01.jpg",
+      gallery: { folder: "assets/img/e-waste", count: 3 },
+      links: [],
+      blogPosts: []
+    },
+    {
+      id: "soliss",
+      title: "Soliss",
+      where: "PennApps, University of Pennsylvania", when: "September 2025",
+      tags: ["Wearable", "UV sensing", "Arduino"],
+      summary: "A wearable that tracks excess UV radiation hitting the skin and reminds you to reapply sunscreen, with a companion app.",
+      about: [
+        "Soliss is a wearable that tracks excess UV radiation hitting the skin and reminds the wearer to reapply sunscreen. It's helpful for people who spend a lot of time in the sun but have sensitive skin. The wearable also connects to an app so users can track their exposure.",
+        "I built it with a team I met at the 36-hour hackathon, applying skills from BWSI. Next time I'd choose a microcontroller that can be stitched into fabric, so the whole thing is truly wearable."
+      ],
+      highlights: [
+        "Built at PennApps 2025, a collegiate hackathon at UPenn, as one of only a handful of hardware projects.",
+        "Designed iteratively in my sketchbook, breadboarded twice, then mounted on a shirt."
+      ],
+      image: "assets/img/soliss/02.jpg",
+      gallery: { folder: "assets/img/soliss", count: 4 },
+      links: [{ label: "Devpost", url: "https://devpost.com/software/sollis" }],
+      blogPosts: [{ label: "PennApps '25 + Sunscreen Reminder Shirt (Soliss)", slug: "2025-09-26-pennapps-25-sunscreen-reminder-shirt-soliss" }]
+    },
+    {
+      id: "orwell",
+      title: "Orwell",
+      where: "Congressional App Challenge (NJ-06)", when: "October 2025",
+      awards: ["3rd Place, NJ-06 Congressional App Challenge"],
+      tags: ["Sentiment analysis", "Hugging Face", "Gamification", "UX design"],
+      summary: "Breaks down Congressional legislation for young people and gamifies learning how laws work, to tackle low youth voter turnout.",
+      about: [
+        "Only 47% of youth voted in the last election cycle. Many young people don't vote because they don't understand policy, don't find it accessible, or don't think it affects them personally.",
+        "Orwell breaks down recent bills passed in Congress, creates a “personal impact summary” showing how a bill affects someone based on their demographics, and makes it fun with quizzes, animations, streaks, points and a leaderboard.",
+        "I worked on the sentiment-analysis pipeline with Hugging Face models, NLP and web scraping, plus JS animations (bills running across the page as our mascot). The name comes from Animal Farm, where the animals could no longer read the laws on the wall."
+      ],
+      highlights: [
+        "Won 3rd Place in the NJ-06 Congressional App Challenge and was acknowledged by Representative Frank Pallone.",
+        "Worked on the sentiment-analysis pipeline and the overall user design."
+      ],
+      image: "assets/img/orwell/01.jpg",
+      gallery: { folder: "assets/img/orwell", count: 6 },
+      links: [
+        { label: "GitHub", url: "https://github.com/winstonbedwar/congapp" },
+        { label: "Demo video", url: "https://www.youtube.com/watch?v=WZnrEQ-w58w" }
+      ],
+      blogPosts: [{ label: "Orwell App: 3rd Place Congressional App Challenge", slug: "2025-12-11-orwell-app-3rd-place-congressional-app-challenge-nj06" }]
+    },
+    {
+      id: "date-sensei",
+      title: "Date-sensei",
+      where: "Hack Club Prototype", when: "December 2025",
+      tags: ["LeRobot", "Robot arms", "Teleoperation"],
+      summary: "A robot that reacts to social cues to support human interaction, built with LeRobot arms.",
+      about: [
+        "Date-sensei is a robot that reacts to social cues to support human interaction."
+      ],
+      highlights: [
+        "Learned how to train LeRobot arms using teleoperation.",
+        "Invited by Hack Club to the Prototype hackathon in San Jose."
+      ],
+      image: "", icon: "🦾",
+      links: [],
+      blogPosts: []
+    },
+    {
+      id: "soup-hands",
       title: "Soup-Hands",
       where: "Hack Club Fallout", when: "July 2026",
       status: "under construction!",
-      award: "Fallout certificate (GitHub, MIT & NASA)",
-      tags: ["Robotics", "PCB design"],
-      summary: "Dual robotic hands that record and replay hand holds, built for the prompt “What would you build if the world was ending?” Taught me PCB design; 67 hours of hardware building.",
+      awards: ["Fallout certificate (recognized by GitHub, MIT & NASA)"],
+      tags: ["Robotics", "PCB design", "Hardware"],
+      summary: "Dual robotic hands that record and replay hand holds, built for the prompt “What would you build if the world was ending?”",
+      about: [
+        "Soup-Hands is a pair of robotic hands that record and replay hand holds, built in response to the prompt “What would you build if the world was ending?”"
+      ],
+      highlights: [
+        "Learned PCB design and printing.",
+        "Earned the Fallout certificate, recognized by GitHub, MIT and NASA, by logging 67 hours of hardware building.",
+        "Invited by Hack Club to the free 7-day Fallout hackathon and maker convention in Shenzhen, China."
+      ],
       image: "", icon: "🤖",
-      github: "", demo: ""
+      links: [],
+      blogPosts: []
     },
     {
-      title: "Date-sensei",
-      where: "Hack Club Prototype", when: "December 2025",
-      tags: ["LeRobot", "Teleoperation"],
-      summary: "A robot that reacts to social cues to support human interaction. Trained LeRobot arms with teleoperation at Hack Club's Prototype hackathon in San Jose.",
-      image: "", icon: "🦾",
-      github: "", demo: ""
+      id: "shenzhen-metro-nametag",
+      title: "Shenzhen Metro nametag PCB",
+      where: "Shenzhen, China", when: "",
+      status: "write-up coming soon!",
+      tags: ["PCB design", "Hardware"],
+      summary: "A custom nametag PCB inspired by the Shenzhen Metro.",
+      about: ["A custom nametag PCB inspired by the Shenzhen Metro. More details and photos coming soon!"],
+      highlights: [],
+      image: "", icon: "🚇",
+      links: [],
+      blogPosts: []
     },
     {
-      title: "SleepSprout",
-      where: "Hack Club Parthenon", when: "November 2025",
-      award: "Top 5 of 60",
-      tags: ["E-textiles", "Bluetooth"],
-      summary: "A textile sleep monitor glove (speaker, accelerometer, textile buttons) that talks over Bluetooth to a virtual “pet plant” reflecting a teen's sleep health.",
-      image: "", icon: "🌱",
-      github: "", demo: ""
+      id: "stresslet",
+      title: "Stresslet",
+      where: "NJ STEAM Tank", when: "May 2024",
+      awards: ["Design and Social Good Award, NJ STEAM Tank 2024"],
+      tags: ["Wearable", "Heart-rate variability", "CAD", "Circuit design"],
+      summary: "A stylish bracelet that both monitors and reacts to stress, using a pulse sensor to trigger calming haptics, cooling and aromatherapy.",
+      about: [
+        "Stresslet is a bracelet that reacts to stress. Most bracelets like it either monitor stress or react to it; Stresslet does both, and we made it stylish, with personalized response mechanisms for everyday life.",
+        "A microprocessor reads heart-rate variability from a pulse sensor and decides which response gets power: an LED that prompts you to open the aromatherapy stick, a haptic actuator that vibrates over your pulse to calm you, and a thermoelectric plate that cools the bracelet. The circuit lives inside the large “mother” bead of our CAD design.",
+        "I designed the circuitry prototype, from the schematic to the breadboard version, and got the pulse sensor working."
+      ],
+      highlights: [
+        "Made it to the finals of NJ STEAM Tank and won the Design and Social Good Award (2024).",
+        "Next steps: move it onto a PCB, 3D-print the CAD bracelet, add an OLED showing live HRV, and use ML to improve the HRV readings."
+      ],
+      image: "assets/img/stresslet/01.jpg",
+      gallery: { folder: "assets/img/stresslet", count: 4 },
+      links: [],
+      blogPosts: [{ label: "stresslet", slug: "2024-11-28-stresslet" }]
     },
     {
-      title: "Orwell",
-      where: "Congressional App Challenge (NJ-06)", when: "October 2025",
-      award: "3rd Place, NJ-06",
-      tags: ["Sentiment analysis", "UX design"],
-      summary: "Breaks down long Congressional legislation for young people and gamifies learning how laws work, to tackle low youth voter turnout. Acknowledged by Rep. Frank Pallone.",
-      image: "assets/img/orwell.jpg", icon: "🏛️",
-      github: "", demo: ""
-    },
-    {
-      title: "Soliss",
-      where: "PennApps, UPenn", when: "September 2025",
-      tags: ["Wearable", "UV sensing"],
-      summary: "A wearable that detects UV rays and reminds you to reapply sunscreen, for people who spend lots of time in the sun but have sensitive skin.",
-      image: "", icon: "☀️",
-      github: "", demo: ""
-    },
-    {
-      title: "Nothole",
-      where: "MIT Blueprint Hackathon", when: "March 2025",
-      award: "1st Place, Beginner Track",
-      tags: ["Pothole detection", "Civic tech"],
-      summary: "Detects potholes and reports them to a central system that municipal officials can use to prioritize repaving.",
-      image: "", icon: "🕳️",
-      github: "", demo: ""
-    }
-  ],
-
-  research: [
-    {
-      title: "Soft Actuators for Breast Cancer Survivors",
-      where: "Independent research", when: "2025 – present",
-      award: "1st Place Overall, Sigma Xi (1/300)",
-      tags: ["Soft robotics", "Electropneumatics", "Computer vision"],
-      summary: "Soft actuators that imitate the massage motions used to manage late effects of breast cancer treatment, with an electropneumatic control circuit and an original low-cost test rig. Poster at E-Textiles 2026; paper under IEEE review.",
-      image: "assets/img/soft-actuators.jpg", icon: "🫁",
-      github: "", demo: ""
-    },
-    {
-      title: "Autonomous E-Waste Sorting",
-      where: "NJ Governor's School, Rutgers", when: "June 2026",
-      award: "Best Poster (1/141), MIT URTC 2026",
-      tags: ["Sensor fusion", "YOLO", "Load sensing"],
-      summary: "A low-cost e-waste sorter fusing YOLO camera vision with a voltage-sensing circuit and load sensor. I worked on signal filtering and Gaussian discriminant analysis; co-authored a published paper.",
-      image: "assets/img/e-waste-sorting.jpg", icon: "♻️",
-      github: "", demo: ""
-    },
-    {
-      title: "MIT BWSI: E-Textiles & Wearables",
-      where: "Beaver Works Summer Institute, MIT", when: "June 2025",
-      award: "Bob Berman Award for Disruptive Innovation",
-      tags: ["E-textiles", "Prototyping"],
-      summary: "Built the first prototype of a soft-actuator vest for breast cancer survivors, where my independent soft actuator research began.",
-      image: "assets/img/bwsi-etextiles.jpg", icon: "🧵",
-      github: "", demo: ""
-    },
-    {
+      id: "heart-health",
       title: "E-Textiles for Heart Health",
       where: "Literature review", when: "2025",
-      award: "1st Place, Lit Review, North Terra Jersey Fair",
-      tags: ["E-textiles", "Cardiovascular health"],
+      awards: ["1st Place, Literature Review, 2025 North Terra Jersey Fair (1/12)"],
+      tags: ["E-textiles", "Cardiovascular health", "Literature review"],
       summary: "A literature review of how electronic textiles can monitor cardiovascular health, presented as a poster at the regional science fair.",
-      image: "assets/img/etextile-cardio.jpg", icon: "❤️",
-      github: "", demo: ""
+      about: [
+        "A literature review of how electronic textiles can be used to monitor cardiovascular health, presented as a poster at the regional science fair."
+      ],
+      highlights: [
+        "Won 1st place in the Literature Review category (1 of 12) for the poster presentation at the 2025 regional science fair."
+      ],
+      image: "assets/img/heart-health/01.jpg",
+      gallery: { folder: "assets/img/heart-health", count: 1 },
+      links: [],
+      blogPosts: [{ label: "Topic presentation award @ TNJSF fair", slug: "2025-03-24-topic-presentation-award-tnjsf-fair" }]
     }
   ]
 };

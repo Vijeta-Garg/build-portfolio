@@ -12,76 +12,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <a class="brand" href="#top">...</a>
-      <ul class="nav-links">
-        <li><a href="#builds">Builds</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a id="main-site" href="https://vijeta-garg.github.io">Main site ↗</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main class="page container" id="top">
+  <header class="site-header" id="site-header"></header>
+  <main class="page container">
     <h1 class="page-title" id="page-title">Vijeta's Build Portfolio</h1>
     <p class="page-intro" id="page-intro"></p>
-
-    <section id="builds">
-      <h2 class="section-title">My Builds!</h2>
-      <div class="tile-grid" id="builds-grid"></div>
-    </section>
-
-    <section id="research">
-      <h2 class="section-title">My Research</h2>
-      <div class="tile-grid" id="research-grid"></div>
-    </section>
+    <div class="tile-grid" id="tile-grid"></div>
   </main>
-
-  <footer class="site-footer">
-    <span class="fname">Vijeta Garg</span>
-    <div class="socials" id="socials"></div>
-    <p class="credit">Design inspired by João Franco's open-source portfolio template.</p>
-  </footer>
+  <footer class="site-footer" id="site-footer"></footer>
 
   <script src="projects.js"></script>
-  <script>
-    (function () {
-      var P = window.PORTFOLIO;
-      var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-      var ghIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>';
-      var liIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>';
-
-      document.title = P.title;
-      document.getElementById("page-title").textContent = P.title;
-      document.getElementById("page-intro").textContent = P.intro;
-      document.getElementById("main-site").href = P.mainSite;
-      document.getElementById("socials").innerHTML =
-        '<a href="' + esc(P.github) + '" aria-label="GitHub">' + ghIcon + '</a>' +
-        '<a href="' + esc(P.linkedin) + '" aria-label="LinkedIn">' + liIcon + '</a>';
-
-      function tile(item) {
-        var pic = item.image
-          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy">'
-          : '<div class="ph"><span>' + esc(item.icon || "✎") + '</span><em>photo coming soon</em></div>';
-        var links = "";
-        if (item.github) links += '<a class="btn" href="' + esc(item.github) + '" target="_blank" rel="noopener">' + ghIcon + ' GitHub</a>';
-        if (item.demo) links += '<a class="btn" href="' + esc(item.demo) + '" target="_blank" rel="noopener">▶ Demo</a>';
-        if (!links) links = '<span class="soon">✎ repo &amp; demo links coming soon</span>';
-        return '<article class="tile">' +
-          '<div class="tile-pic">' + pic + '</div>' +
-          (item.status ? '<span class="status-flag">' + esc(item.status) + '</span>' : '') +
-          '<h3>' + esc(item.title) + '</h3>' +
-          '<p class="meta">' + esc(item.where) + ' · ' + esc(item.when) + '</p>' +
-          (item.award ? '<p class="award">🏆 ' + esc(item.award) + '</p>' : '') +
-          '<p class="summary">' + esc(item.summary) + '</p>' +
-          '<div class="chips">' + (item.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' +
-          '<div class="tile-links">' + links + '</div>' +
-          '</article>';
-      }
-      document.getElementById("builds-grid").innerHTML = P.builds.map(tile).join("");
-      document.getElementById("research-grid").innerHTML = P.research.map(tile).join("");
-    })();
-  </script>
+  <script src="site.js"></script>
 </body>
 </html>
