@@ -81,6 +81,19 @@
     var p = P.projects[idx];
     document.title = p.title + " · " + P.title;
     var photos = galleryOf(p);
+    var captions = (p.gallery && p.gallery.captions) || [];
+    var T = p.technical;
+    var mmss = function (s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
+    var technicalHtml = !T ? "" :
+      '<section class="media-section" id="technical"><h2 class="section-title">' + esc(T.title || "Technical explanation") + '</h2>' +
+      '<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(T.youtube) + '?start=' + (T.start || 0) + '&rel=0" title="' + esc(p.title) + ' demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' +
+      '<p class="yt-alt"><a href="https://www.youtube.com/watch?v=' + esc(T.youtube) + '&t=' + (T.start || 0) + 's" target="_blank" rel="noopener">watch on YouTube ↗</a></p>' +
+      '<ol class="tech-steps">' + (T.steps || []).map(function (s) {
+        return '<li' + (s.mine ? ' class="mine"' : '') + '>' +
+          '<a class="ts" href="https://www.youtube.com/watch?v=' + esc(T.youtube) + '&t=' + s.at + 's" target="_blank" rel="noopener">▶ ' + mmss(s.at) + '</a>' +
+          '<h3>' + esc(s.title) + (s.mine ? ' <span class="mine-note">← ' + esc(s.mine) + '</span>' : '') + '</h3>' +
+          '<p>' + esc(s.text) + '</p></li>';
+      }).join("") + '</ol></section>';
     var blog = (p.blogPosts || []).map(function (b) {
       return '<a href="' + esc(P.blog + b.slug) + '" target="_blank" rel="noopener">' + esc(b.label) + '</a>';
     }).join("");
@@ -100,6 +113,7 @@
         (p.about || [p.summary]).map(function (t) { return '<p class="lead">' + t + '</p>'; }).join("") +
         ((p.highlights || []).length ? '<ul class="highlights">' + p.highlights.map(function (h) { return '<li>' + h + '</li>'; }).join("") + '</ul>' : '') +
       '</div>' +
+      technicalHtml +
       (p.demo ? '<section class="media-section" id="demo"><h2 class="section-title">' + esc(p.demo.title || "Demo") + '</h2>' +
         (p.demo.intro ? '<p class="lead">' + esc(p.demo.intro) + '</p>' : '') +
         '<div class="demo-grid">' + p.demo.pairs.map(function (d) {
@@ -108,8 +122,12 @@
             '<div><video src="' + esc(d.hands) + '" autoplay muted loop playsinline controls></video><span>massage hands</span></div>' +
             '</div></figure>';
         }).join("") + '</div></section>' : '') +
-      (photos.length ? '<section class="media-section"><h2 class="section-title">Photos <span class="count">(' + photos.length + ')</span></h2><div class="polaroid-grid">' +
-        photos.map(function (src, i) { return '<button class="polaroid" data-i="' + i + '"><img src="' + esc(src) + '" alt="' + esc(p.title) + ' photo ' + (i + 1) + '" loading="lazy"></button>'; }).join("") +
+      (photos.length ? '<section class="media-section"><h2 class="section-title">Photos <span class="count">(' + photos.length + ')</span></h2><div class="polaroid-grid' + (p.gallery && p.gallery.fit === "contain" ? ' contain' : '') + '">' +
+        photos.map(function (src, i) {
+          var c = captions[i];
+          return '<button class="polaroid' + (c ? ' has-cap' : '') + '" data-i="' + i + '"><img src="' + esc(src) + '" alt="' + esc(c || p.title + ' photo ' + (i + 1)) + '" loading="lazy">' +
+            (c ? '<span class="cap">' + esc(c) + '</span>' : '') + '</button>';
+        }).join("") +
         '</div></section>'
         : '<section class="media-section"><h2 class="section-title">Photos</h2><div class="placeholder"><span class="big">' + esc(p.icon || "✎") + '</span>photos coming soon!</div></section>') +
       ((p.videos || []).length ? '<section class="media-section"><h2 class="section-title">Videos</h2><div class="video-grid">' +
@@ -129,7 +147,7 @@
       lb.innerHTML = '<button class="lb-close" aria-label="Close">✕</button><button class="lb-prev" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-next" aria-label="Next">›</button>';
       document.body.appendChild(lb);
       var cur = 0, img = lb.querySelector("img"), cap = lb.querySelector("figcaption");
-      var show = function (i) { cur = (i + photos.length) % photos.length; img.src = photos[cur]; cap.textContent = (cur + 1) + " / " + photos.length; lb.classList.add("open"); };
+      var show = function (i) { cur = (i + photos.length) % photos.length; img.src = photos[cur]; cap.textContent = (captions[cur] ? captions[cur] + "  ·  " : "") + (cur + 1) + " / " + photos.length; lb.classList.add("open"); };
       detail.querySelectorAll(".polaroid").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
       lb.querySelector(".lb-close").onclick = function () { lb.classList.remove("open"); };
       lb.querySelector(".lb-prev").onclick = function () { show(cur - 1); };

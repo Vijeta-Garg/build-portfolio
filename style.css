@@ -234,6 +234,34 @@ section { scroll-margin-top: 20px; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
 .video-grid video { width: 100%; max-height: 520px; border: 2px solid var(--text); border-radius: var(--wobble); background: #000; box-shadow: var(--shadow); }
 
+/* gallery captions + uncropped diagrams */
+.polaroid .cap {
+  display: block; margin-top: 6px; font-family: var(--font-hand); font-size: 1.05rem; line-height: 1.15;
+  color: var(--text); text-align: center;
+}
+.polaroid.has-cap { padding-bottom: 12px; }
+.polaroid-grid.contain { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.polaroid-grid.contain img { object-fit: contain; aspect-ratio: 4 / 3; background: #fff; }
+
+/* technical walkthrough (video + timestamped steps) */
+.yt-frame {
+  position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--text); border-radius: var(--wobble);
+  overflow: hidden; background: #000; box-shadow: var(--shadow);
+}
+.yt-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-alt { text-align: right; margin: 6px 0 18px; font-family: var(--font-hand); font-size: 1.2rem; }
+.tech-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; counter-reset: step; }
+.tech-steps li {
+  position: relative; padding: 14px 18px 12px 18px; border: 1.5px dashed var(--soft); border-radius: var(--wobble-2);
+  background: var(--card);
+}
+.tech-steps li:nth-child(even) { border-radius: var(--wobble); }
+.tech-steps li.mine { border: 2px solid var(--red); box-shadow: 4px 5px 0 rgba(255, 90, 90, .22); }
+.tech-steps h3 { font-size: 1.3rem; margin: 2px 0 4px; }
+.tech-steps p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+.tech-steps .ts { font-family: var(--font-hand); font-size: 1.2rem; font-weight: 700; color: var(--blue); }
+.mine-note { font-family: var(--font-hand); font-size: 1.3rem; font-weight: 700; color: var(--red); display: inline-block; transform: rotate(-3deg); white-space: nowrap; }
+
 /* actuator-vs-hands demo */
 .demo-grid { display: grid; gap: 34px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .demo-pair {

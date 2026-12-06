@@ -167,7 +167,18 @@ window.PORTFOLIO = {
         "Won Best Poster Presentation (1 of 141) at MIT's 2026 Undergraduate Research Technology Conference."
       ],
       image: "assets/img/e-waste/01.jpg",
-      gallery: { folder: "assets/img/e-waste", count: 3 },
+      gallery: {
+        folder: "assets/img/e-waste", count: 7, fit: "contain",   // contain = show whole diagram, no cropping
+        captions: [
+          "The sorter: 3D-printed conveyor with sensors and linear actuators",
+          "System architecture: webcam, load sensor, voltage sensor, conveyor and bins",
+          "CAD skeleton and conveyor belt linkage (Onshape, printed on a Bambu A1 Mini)",
+          "YOLO26 detections on the conveyor (trained on ~1,350 images)",
+          "Load cell + HX711 amplifier wiring",
+          "Voltage sensor circuit for testing batteries under load",
+          "Results: the fused system beat either sensor alone (e.g. 90% vs 78% / 60% PCB + battery accuracy)"
+        ]
+      },
       links: [],
       blogPosts: []
     },
@@ -195,22 +206,40 @@ window.PORTFOLIO = {
       title: "Orwell",
       where: "Congressional App Challenge (NJ-06)", when: "October 2025",
       awards: ["3rd Place, NJ-06 Congressional App Challenge"],
-      tags: ["Sentiment analysis", "Hugging Face", "Gamification", "UX design"],
-      summary: "Breaks down Congressional legislation for young people and gamifies learning how laws work, to tackle low youth voter turnout.",
+      tags: ["Sentiment analysis", "LLM personalization", "NLP", "Firebase", "Node.js", "Gamification"],
+      summary: "Breaks down Congressional bills for young people with AI summaries, personalized impact and media sentiment, and gamifies civics to tackle low youth voter turnout. I built the sentiment analysis and personalization.",
       about: [
         "Only 47% of youth voted in the last election cycle. Many young people don't vote because they don't understand policy, don't find it accessible, or don't think it affects them personally.",
-        "Orwell breaks down recent bills passed in Congress, creates a “personal impact summary” showing how a bill affects someone based on their demographics, and makes it fun with quizzes, animations, streaks, points and a leaderboard.",
-        "I worked on the sentiment-analysis pipeline with Hugging Face models, NLP and web scraping, plus JS animations (bills running across the page as our mascot). The name comes from Animal Farm, where the animals could no longer read the laws on the wall."
+        "Orwell breaks down and tracks Congressional bills for American youth: AI summaries of full bills, a “personal impact summary” for each user, how the media is covering each bill, real-time polls, and quizzes, streaks and a leaderboard to make civics as easy as scrolling or playing Wordle.",
+        "<b>My parts were the media sentiment analysis and the personalization.</b> The name comes from Animal Farm, where the animals could no longer read the laws on the wall."
       ],
       highlights: [
         "Won 3rd Place in the NJ-06 Congressional App Challenge and was acknowledged by Representative Frank Pallone.",
-        "Worked on the sentiment-analysis pipeline and the overall user design."
+        "Built the media sentiment pipeline: symbolic-NLP keyword extraction, sentence-transformer ranking, article fetching, and sentiment + recurring-theme analysis.",
+        "Built the personalization: a Llama LLM uses each user's demographics to write a personal impact summary of a bill."
       ],
+      // technical walkthrough shown on the project page, with the video embedded
+      technical: {
+        title: "Demo video & technical explanation",
+        youtube: "WZnrEQ-w58w", start: 27,
+        steps: [
+          { at: 5, title: "The problem",
+            text: "Two students debate a bill without knowing what's in it. Debates with our peers showed us how low policy awareness is: in a local survey, 62.5% of students said they care about current affairs but don't know what bills Congress is passing." },
+          { at: 43, title: "Tech stack",
+            text: "Firebase for the database, HTML and CSS for the front end, Node.js for the backend and front-end interactions, and Python / JavaScript for the NLP and LLM work." },
+          { at: 62, title: "AI bill summaries & personalization", mine: "personalization was my part!",
+            text: "A Legal Longformer model summarizes full bills without losing context, and NER (named entity recognition) plus custom Python logic highlights the key terms. Then a Llama LLM takes the user's demographics and writes a personalized summary of how the bill affects them." },
+          { at: 112, title: "Media sentiment pipeline", mine: "my part!",
+            text: "To show how outlets are covering a bill: symbolic NLP extracts candidate SEO terms from it, a sentence-transformer LLM ranks them, the top terms are used to fetch news articles through APIs, and the articles go through sentiment and recurring-theme analysis." },
+          { at: 148, title: "Polling, gamification & closing",
+            text: "Real-time polls store votes in Firebase so policymakers can gauge public opinion. Streaks, quiz points, leaderboards and quizzes (powered by the Sirius API) keep young people coming back, because 48 million young Americans are looking for accessible civic information." }
+        ]
+      },
       image: "assets/img/orwell/01.jpg",
       gallery: { folder: "assets/img/orwell", count: 6 },
       links: [
-        { label: "GitHub", url: "https://github.com/winstonbedwar/congapp" },
-        { label: "Demo video", url: "https://www.youtube.com/watch?v=WZnrEQ-w58w" }
+        { label: "Demo video & technical explanation", url: "project.html?id=orwell#technical" },
+        { label: "GitHub", url: "https://github.com/winstonbedwar/congapp" }
       ],
       blogPosts: [{ label: "Orwell App: 3rd Place Congressional App Challenge", slug: "2025-12-11-orwell-app-3rd-place-congressional-app-challenge-nj06" }]
     },
