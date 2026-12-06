@@ -123,7 +123,7 @@ window.PORTFOLIO = {
         "Inspired me to learn ML, code every day, and go to more hackathons."
       ],
       image: "assets/img/nothole/01.jpg",
-      gallery: { folder: "assets/img/nothole", count: 2 },
+      gallery: { folder: "assets/img/nothole", count: 3 },
       links: [],
       blogPosts: [
         { label: "NOTHOLE", slug: "2025-03-04-nothole" },
