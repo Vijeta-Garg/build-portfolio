@@ -148,16 +148,16 @@ window.PORTFOLIO = {
       summary: "A textile sleep-monitoring wearable paired with a web app pet plant, Mr. Sprout, that blossoms when you sleep well and withers when you don't.",
       about: [
         "70–80% of high schoolers are chronically sleep deprived. SleepSprout guilts, cajoles and shames you into sleeping by tying your sleep health to a plant companion, Mr. Sprout, that blossoms if you get enough sleep and withers away if you don't. (Plant > math test next morning.)",
-        "A sewn e-textile wearable built on an Adafruit Circuit Playground, with conductive thread (and gum wrappers!), tracks temperature, movement and sound (snoring) through the night.",
+        "A sewn e-textile glove built on an Adafruit Circuit Playground, with conductive thread (and gum wrappers!), tracks temperature, movement and sound (snoring) through the night. <a href=\"https://youtube.com/shorts/LbsjMjQvkws\" target=\"_blank\" rel=\"noopener\">Watch the hardware demo ↗</a>",
         "The sleep score is a weighted sum of duration (hours slept out of 10) and quality: each 30-minute period is classified as REM or non-REM from movement, temperature changes and snores, then compared to an ideal sleep pattern, with quality weighted slightly more. Built with Emma and Arianna."
       ],
       highlights: [
-        "Combined sensors and textile buttons in a wearable, with real-time communication to the web app.",
+        "Combined sensors and textile buttons on a glove, with real-time communication to the web app.",
         "Voted Top 5 at Hack Club's Parthenon, the largest global all-girls hackathon."
       ],
-      image: "assets/img/sleepsprout/01.jpg",
-      gallery: { folder: "assets/img/sleepsprout", count: 3, fit: "contain",
-        captions: ["Mr. Sprout, your sleep-powered plant", "Mr. Sprout blossoming at a higher sleep level", "Wearable circuit schematic"] },
+      image: "assets/img/sleepsprout/01.jpg", coverFit: "cover",
+      gallery: { folder: "assets/img/sleepsprout", count: 4, fit: "contain",
+        captions: ["The SleepSprout glove (first frame of the hardware demo)", "Mr. Sprout, your sleep-powered plant", "Mr. Sprout blossoming at a higher sleep level", "Wearable circuit schematic"] },
       links: [
         { label: "Live web app", url: "https://sleep-sprout.netlify.app" },
         { label: "Hardware demo", url: "https://youtube.com/shorts/LbsjMjQvkws" },
@@ -226,36 +226,22 @@ window.PORTFOLIO = {
       tags: ["Sentiment analysis", "LLM personalization", "NLP", "Firebase", "Node.js", "Gamification"],
       summary: "Breaks down Congressional bills for young people with AI summaries, personalized impact and media sentiment, and gamifies civics to tackle low youth voter turnout. I built the sentiment analysis and personalization.",
       about: [
-        "Only 47% of youth voted in the last election cycle. Many young people don't vote because they don't understand policy, don't find it accessible, or don't think it affects them personally.",
-        "Orwell breaks down and tracks Congressional bills for American youth: AI summaries of full bills, a “personal impact summary” for each user, how the media is covering each bill, real-time polls, and quizzes, streaks and a leaderboard to make civics as easy as scrolling or playing Wordle.",
-        "<b>My parts were the media sentiment analysis and the personalization.</b> The name comes from Animal Farm, where the animals could no longer read the laws on the wall."
+        "<b>The problem.</b> Only 47% of youth voted in the last election cycle. Debating bills with our peers showed us how low policy awareness is, and a local survey backed it up: 62.5% of students said they care about current affairs but don't know what bills Congress is passing. Orwell breaks down and tracks Congressional bills for American youth, making legislation as easy to browse as scrolling or playing Wordle.",
+        "<b>Tech stack.</b> Firebase for the database, HTML and CSS for the front end, Node.js for the backend and front-end interactions, and Python and JavaScript for the NLP and LLM work.",
+        "<b>AI bill summaries.</b> A Legal Longformer model summarizes full bills without losing context, and named entity recognition (NER) plus custom Python logic highlights the key terms.",
+        "<b>Personalization (my part).</b> A Llama LLM takes each user's demographics and writes a personal impact summary of how a bill affects them specifically.",
+        "<b>Media sentiment pipeline (my part).</b> To show how outlets are covering a bill, symbolic NLP extracts candidate SEO terms from it, a sentence-transformer LLM ranks them, the top terms fetch news articles through APIs, and the articles go through sentiment and recurring-theme analysis.",
+        "<b>Polling and gamification.</b> Real-time polls store votes in Firebase so policymakers can gauge public opinion, while streaks, quiz points, leaderboards and quizzes (powered by the Sirius API) keep young people engaged, because 48 million young Americans are looking for accessible civic information.",
+        "The name comes from Animal Farm, where the animals could no longer read the laws on the wall."
       ],
       highlights: [
         "Won 3rd Place in the NJ-06 Congressional App Challenge and was acknowledged by Representative Frank Pallone.",
-        "Built the media sentiment pipeline: symbolic-NLP keyword extraction, sentence-transformer ranking, article fetching, and sentiment + recurring-theme analysis.",
-        "Built the personalization: a Llama LLM uses each user's demographics to write a personal impact summary of a bill."
+        "Built the media sentiment pipeline and the LLM personalization."
       ],
-      // technical walkthrough shown on the project page, with the video embedded
-      technical: {
-        title: "Demo video & technical explanation",
-        youtube: "WZnrEQ-w58w", start: 27,
-        steps: [
-          { at: 5, title: "The problem",
-            text: "Two students debate a bill without knowing what's in it. Debates with our peers showed us how low policy awareness is: in a local survey, 62.5% of students said they care about current affairs but don't know what bills Congress is passing." },
-          { at: 43, title: "Tech stack",
-            text: "Firebase for the database, HTML and CSS for the front end, Node.js for the backend and front-end interactions, and Python / JavaScript for the NLP and LLM work." },
-          { at: 62, title: "AI bill summaries & personalization", mine: "personalization was my part!",
-            text: "A Legal Longformer model summarizes full bills without losing context, and NER (named entity recognition) plus custom Python logic highlights the key terms. Then a Llama LLM takes the user's demographics and writes a personalized summary of how the bill affects them." },
-          { at: 112, title: "Media sentiment pipeline", mine: "my part!",
-            text: "To show how outlets are covering a bill: symbolic NLP extracts candidate SEO terms from it, a sentence-transformer LLM ranks them, the top terms are used to fetch news articles through APIs, and the articles go through sentiment and recurring-theme analysis." },
-          { at: 148, title: "Polling, gamification & closing",
-            text: "Real-time polls store votes in Firebase so policymakers can gauge public opinion. Streaks, quiz points, leaderboards and quizzes (powered by the Sirius API) keep young people coming back, because 48 million young Americans are looking for accessible civic information." }
-        ]
-      },
       image: "assets/img/orwell/01.jpg",
-      gallery: { folder: "assets/img/orwell", count: 6 },
+      gallery: { folder: "assets/img/orwell", count: 7 },
       links: [
-        { label: "Demo video & technical explanation", url: "project.html?id=orwell#technical" },
+        { label: "Demo video", url: "https://www.youtube.com/watch?v=WZnrEQ-w58w&t=27s" },
         { label: "GitHub", url: "https://github.com/winstonbedwar/congapp" }
       ],
       blogPosts: [{ label: "Orwell App: 3rd Place Congressional App Challenge", slug: "2025-12-11-orwell-app-3rd-place-congressional-app-challenge-nj06" }]

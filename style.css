@@ -119,6 +119,10 @@ section { scroll-margin-top: 20px; }
 .tile-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .tile-cover:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .tile .btn { position: relative; z-index: 2; }
+/* no repo/demo links: drop the dashed rule and the empty space */
+.tile-links.no-links { padding-top: 0; margin-top: 4px; }
+.tile.tile-nolinks { align-self: start; }   /* don't stretch to the row height */
+.tile-links.no-links::before { display: none; }
 .read-more { margin: 8px 0 0 auto; font-family: var(--font-hand); font-size: 1.3rem; font-weight: 700; color: var(--red); transform: rotate(-3deg); transition: transform .25s; }
 .tile:hover .read-more { transform: rotate(-3deg) translateX(4px); }
 .tile:hover h3 { color: var(--blue); }

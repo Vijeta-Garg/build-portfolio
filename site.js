@@ -34,7 +34,7 @@
   var chips = function (tags) { return '<div class="chips">' + (tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>'; };
   var pic = function (p) {
     return p.image
-      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy"' + (p.gallery && p.gallery.fit === "contain" ? ' class="contain"' : '') + '>'
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy"' + ((p.coverFit || (p.gallery && p.gallery.fit)) === "contain" ? ' class="contain"' : '') + '>'
       : '<div class="ph"><span>' + esc(p.icon || "✎") + '</span><em>photo coming soon</em></div>';
   };
   var linkBtns = function (p) {
@@ -52,8 +52,8 @@
     document.getElementById("page-intro").textContent = P.intro;
     grid.innerHTML = P.projects.map(function (p) {
       var aw = awardsOf(p);
-      var links = linkBtns(p) || '<span class="soon">✎ repo &amp; demo links coming soon</span>';
-      return '<article class="tile">' +
+      var links = linkBtns(p);
+      return '<article class="tile' + (links ? '' : ' tile-nolinks') + '">' +
         '<a class="tile-cover" href="' + pageUrl(p) + '" aria-label="Read more about ' + esc(p.title) + '"></a>' +
         '<div class="tile-pic">' + pic(p) + '</div>' +
         (p.status ? '<span class="status-flag">' + esc(p.status) + '</span>' : '') +
@@ -62,7 +62,7 @@
         (aw.length ? '<p class="award">🏆 ' + esc(aw[0]) + (aw.length > 1 ? ' <small>+' + (aw.length - 1) + ' more</small>' : '') + '</p>' : '') +
         '<p class="summary">' + esc(p.summary) + '</p>' +
         chips(p.tags) +
-        '<div class="tile-links">' + links + '<span class="read-more">read more →</span></div>' +
+        '<div class="tile-links' + (links ? '' : ' no-links') + '">' + links + '<span class="read-more">read more →</span></div>' +
         '</article>';
     }).join("");
   }
