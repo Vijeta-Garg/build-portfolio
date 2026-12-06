@@ -106,8 +106,12 @@ window.PORTFOLIO = {
         "The early prototype won 3rd Place in the Advanced Division at MIT Blueprint Hackathon (March 2026).",
         "Currently redeveloping the app with a hybrid GraphRAG structure, with plans to pilot it in December."
       ],
-      image: "", icon: "📚",
-      links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/AnnotateHer" }],
+      image: "", icon: "📚",   // TODO: frame at 0:16 of the demo video (Drive file is private)
+      links: [
+        { label: "Demo video", url: "https://drive.google.com/file/d/1tLAsKudvbdUFpyscxv6q1c_FOolq5FYs/view" },
+        { label: "GitHub (hackathon)", url: "https://github.com/Vijeta-Garg/lostinhistory" },
+        { label: "GitHub", url: "https://github.com/Vijeta-Garg/AnnotateHer" }
+      ],
       blogPosts: []
     },
     {
@@ -260,17 +264,22 @@ window.PORTFOLIO = {
       id: "date-sensei",
       title: "Date-sensei",
       where: "Hack Club Prototype", when: "December 2025",
-      tags: ["LeRobot", "Robot arms", "Teleoperation"],
-      summary: "A robot that reacts to social cues to support human interaction, built with LeRobot arms.",
+      tags: ["LeRobot SO-101", "Robot arms", "Teleoperation", "Computer vision", "AMD ROCm"],
+      summary: "A LeRobot SO-101 arm that coaches you through a date: when its cameras catch elbows on the table, phone scrolling or the 6-7 gesture, it throws a red flag at you.",
       about: [
-        "Date-sensei is a robot that reacts to social cues to support human interaction."
+        "Date-sensei is a robot arm that reacts to social cues to coach you through your dates. When the camera sees the person put their elbows on the table, look at their phone, or do the 6-7 hand gesture, the arm throws a paper red flag at them.",
+        "We built it on a Hugging Face LeRobot SO-101 arm (leader + follower) with a wrist cam, a webcam, a standing camera and ring lights, all running on an AMD Ryzen AI laptop, and trained the policy on AMD's MI300X GPU with ROCm. Built with Meghana Madiraju and Estella Gu."
       ],
       highlights: [
         "Learned how to train LeRobot arms using teleoperation.",
-        "Invited by Hack Club to the Prototype hackathon in San Jose."
+        "Invited by Hack Club to the Prototype hackathon (with AMD) in San Jose."
       ],
-      image: "", icon: "🦾",
-      links: [],
+      image: "assets/img/date-sensei/01.jpg",
+      gallery: { folder: "assets/img/date-sensei", count: 1 },
+      links: [
+        { label: "Demo video", url: "https://www.youtube.com/watch?v=6Qo7Gj-W9XU" },
+        { label: "GitHub", url: "https://github.com/MeghanaM4/date-sensei" }
+      ],
       blogPosts: []
     },
     {
