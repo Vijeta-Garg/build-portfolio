@@ -100,8 +100,8 @@ window.PORTFOLIO = {
         "Currently redeveloping the app with a hybrid GraphRAG structure, with plans to pilot it in December."
       ],
       image: "assets/img/annotateher/01.jpg", icon: "📚",
-      gallery: { folder: "assets/img/annotateher", count: 2,
-        captions: ["Knowledge-graph query results linking women in STEM to a topic", "The curated “discovery” database of women in STEM"] },
+      gallery: { folder: "assets/img/annotateher", count: 3,
+        captions: ["AnnotateHER (Lost Herstory) annotating a DNA chapter with the women it omits","Knowledge-graph query results linking women in STEM to a topic", "The curated “discovery” database of women in STEM"] },
       links: [
         { label: "Demo video", url: "https://drive.google.com/file/d/1tLAsKudvbdUFpyscxv6q1c_FOolq5FYs/view" },
         { label: "GitHub (hackathon)", url: "https://github.com/Vijeta-Garg/lostinhistory" },
@@ -314,7 +314,7 @@ window.PORTFOLIO = {
         "3 Cherry MX keys page back/forward and turn the small display on and off."
       ],
       image: "assets/img/hikerdeck/01.jpg",
-      gallery: { folder: "assets/img/hikerdeck", count: 6 },
+      gallery: { folder: "assets/img/hikerdeck", count: 7 },
       links: [
         { label: "Demo video", url: "https://youtu.be/0BxvbPZM9zg" },
         { label: "GitHub", url: "https://github.com/Vijeta-Garg/HikerDeck" }
