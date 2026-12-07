@@ -147,8 +147,8 @@ window.PORTFOLIO = {
       ],
       note: "*used gum wrappers for textile switch*",   // scribbled tab on the project page
       image: "assets/img/sleepsprout/01.jpg", coverFit: "cover",
-      gallery: { folder: "assets/img/sleepsprout", count: 4, fit: "contain",
-        captions: ["The SleepSprout glove (first frame of the hardware demo)", "Mr. Sprout, your sleep-powered plant", "Mr. Sprout blossoming at a higher sleep level", "Wearable circuit schematic"] },
+      gallery: { folder: "assets/img/sleepsprout", count: 5, fit: "contain",
+        captions: ["The SleepSprout glove, with the gum-wrapper textile switch", "First frame of the hardware demo", "Mr. Sprout, your sleep-powered plant", "Mr. Sprout blossoming at a higher sleep level", "Wearable circuit schematic"] },
       links: [
         { label: "Live web app", url: "https://sleep-sprout.netlify.app" },
         { label: "Hardware demo", url: "https://youtube.com/shorts/LbsjMjQvkws" },
@@ -265,14 +265,16 @@ window.PORTFOLIO = {
       about: [
         "Soup-Hands is a pair of artificial hands that simulate long-distance hand holding, built in response to the prompt “What would you build if the world was ending?” (the world ends in 7 days!)",
         "On the sending end, a 3D-printed hand has 4 load sensors that measure the pressure of your hand on different areas. On the receiving end, a glove for another person has 4 motors pulling strings in the same places. Both sides connect to a laptop with WebSerial and talk through a central WebSocket server.",
-        "Hardware: 4 load cells with 4 HX711 ADCs, 4 servos, and 2 Seeed Studio XIAO ESP32-C3 boards."
+        "Hardware: 4 load cells with 4 HX711 ADCs, 4 servos, and 2 Seeed Studio XIAO ESP32-C3 boards.",
+        "<b>Status:</b> the sensing hand is working, but the actuating arm is currently underactuated and needs more work."
       ],
       highlights: [
         "Learned PCB design and printing.",
         "Earned the Fallout certificate, recognized by GitHub, MIT and NASA, by logging 67 hours of hardware building.",
         "Invited by Hack Club to the free 7-day Fallout hackathon and maker convention in Shenzhen, China."
       ],
-      image: "", icon: "🤖",
+      image: "assets/img/soup-hands/01.jpg", icon: "🤖",
+      gallery: { folder: "assets/img/soup-hands", count: 1 },
       links: [{ label: "GitHub", url: "https://github.com/Vijeta-Garg/soup-hands" }]
     },
     {
