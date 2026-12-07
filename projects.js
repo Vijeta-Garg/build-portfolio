@@ -317,6 +317,23 @@ window.PORTFOLIO = {
       ]
     },
     {
+      id: "autoshop",
+      title: "Autoshop",
+      where: "Auto shop", when: "",
+      tags: ["Welding", "Metal grinding", "Mechanical systems"],
+      summary: "Renovated a 1965 Cadillac, from seatbelts to a new bonded windshield, and took on small auto projects for community members.",
+      about: [
+        "For the 1965 Cadillac renovation, I unscrewed the seatbelts, practiced lifting cars onto the hydraulic lift, and took out the windshield and replaced it with a new one, bonded in with polyurethane.",
+        "I also did some smaller auto projects for community members: metal grinding a new handle for a nurse's snowblower, changing tires on a student's car, and taking apart an old Thunderbird to sell its scraps."
+      ],
+      highlights: [
+        "Skills learned: welding, metal grinding and mechanical systems."
+      ],
+      image: "assets/img/autoshop/01.jpg",
+      gallery: { folder: "assets/img/autoshop", count: 2 },
+      links: []
+    },
+    {
       id: "stresslet",
       title: "Stresslet",
       where: "NJ STEAM Tank", when: "May 2024",
