@@ -99,7 +99,9 @@ window.PORTFOLIO = {
         "The early prototype won 3rd Place in the Advanced Division at MIT Blueprint Hackathon (March 2026).",
         "Currently redeveloping the app with a hybrid GraphRAG structure, with plans to pilot it in December."
       ],
-      image: "", icon: "📚",   // TODO: frame at 0:16 of the demo video (Drive file is private)
+      image: "assets/img/annotateher/01.jpg", icon: "📚",
+      gallery: { folder: "assets/img/annotateher", count: 2,
+        captions: ["Knowledge-graph query results linking women in STEM to a topic", "The curated “discovery” database of women in STEM"] },
       links: [
         { label: "Demo video", url: "https://drive.google.com/file/d/1tLAsKudvbdUFpyscxv6q1c_FOolq5FYs/view" },
         { label: "GitHub (hackathon)", url: "https://github.com/Vijeta-Garg/lostinhistory" },
@@ -258,7 +260,7 @@ window.PORTFOLIO = {
       where: "Hack Club Fallout", when: "July 2026",
       status: "under construction!",
       awards: ["Fallout certificate (recognized by GitHub, MIT & NASA)"],
-      tags: ["Robotics", "PCB design", "Hardware"],
+      tags: ["still WIP", "Robotics", "PCB design", "Hardware"],
       summary: "Dual robotic hands that record and replay hand holds, built for the prompt “What would you build if the world was ending?”",
       about: [
         "Soup-Hands is a pair of artificial hands that simulate long-distance hand holding, built in response to the prompt “What would you build if the world was ending?” (the world ends in 7 days!)",
